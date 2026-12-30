@@ -206,3 +206,43 @@ export interface Health {
   ai_model: string | null
   limits: { max_terms: number; max_range: number; max_verify_span: number; verify_time_budget: number }
 }
+
+export interface RegressionFit {
+  degree: number
+  name: string
+  coefficients: number[]
+  expression: string
+  latex: string
+  rmse: number
+  mean_abs_error: number
+  max_abs_error: number
+  residual_std: number
+  r2: number
+  adj_r2: number
+  aic: number
+  exact_fit: boolean
+  pi_half_width_mean: number
+  residuals: number[]
+  rank_adj_r2: number
+  rank_aic: number
+}
+
+export interface RegressionResult {
+  n: number
+  x_range: [number, number]
+  fits: RegressionFit[]
+  skipped: { degree: number; reason: string }[]
+  best_by_adj_r2: number
+  best_by_aic: number
+  agreement: boolean
+  notes: string[]
+  interpretation: {
+    mode: 'ai' | 'offline'
+    summary: string
+    error_analysis: string
+    candidates: { degree: number; comment: string }[]
+    recommendation: string
+    caveats?: string[]
+    warnings: string[]
+  }
+}
