@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios'
 import type {
   Conjecture, Explanation, GenerateResult, Health, PatternAnalysis, PatternOptions,
-  ResearchRecord, ResearchSummary, SequenceInput, VerificationResult,
+  ResearchRecord, ResearchSummary, SequenceInput, VerificationResult, RegressionResult,
 } from '../types'
 
 // API 키는 프론트엔드에 없다. 모든 AI 호출은 백엔드를 거친다.
@@ -39,5 +39,7 @@ export const api = {
   updateResearch: (id: number, body: Partial<ResearchRecord>) =>
     http.put<ResearchRecord>(`/api/research/${id}`, body).then(r => r.data),
   deleteResearch: (id: number) => http.delete(`/api/research/${id}`),
+  regression: (points: [number, number][], max_degree: number, guidance = '') =>
+    http.post<RegressionResult>('/api/pattern/regression', { points, max_degree, guidance }).then(r => r.data),
   reportUrl: (id: number) => `${import.meta.env.VITE_API_URL ?? ''}/api/research/${id}/report`,
 }
