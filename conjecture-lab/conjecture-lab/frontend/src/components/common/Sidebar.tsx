@@ -1,10 +1,11 @@
-import { BookOpenCheck, FlaskConical, LayoutGrid, Lightbulb, Microscope, Sigma } from 'lucide-react'
+import { BookOpenCheck, FlaskConical, LayoutGrid, Lightbulb, Microscope, Sigma, TrendingUp } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLab } from '../../state/LabContext'
 
 export const NAV = [
   { to: '/', label: 'Dashboard', ko: '대시보드', Icon: LayoutGrid, step: '00' },
   { to: '/pattern', label: 'Pattern Lab', ko: '패턴 발견', Icon: Microscope, step: '01' },
+  { to: '/regression', label: 'Regression Lab', ko: '오차·회귀', Icon: TrendingUp, step: '01b' },
   { to: '/conjecture', label: 'Conjecture Lab', ko: '추측 생성', Icon: Lightbulb, step: '02' },
   { to: '/verify', label: 'Verification', ko: '검증 실험', Icon: FlaskConical, step: '03' },
   { to: '/explore', label: 'Math Explorer', ko: '원리 탐구', Icon: Sigma, step: '04' },
