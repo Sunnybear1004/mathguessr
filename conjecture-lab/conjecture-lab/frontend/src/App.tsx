@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard'
 import MathExplorer from './pages/MathExplorer'
 import MyResearch from './pages/MyResearch'
 import PatternLab from './pages/PatternLab'
+import RegressionLab from './pages/RegressionLab'
 import Verification from './pages/Verification'
 import { LabProvider } from './state/LabContext'
 
@@ -22,6 +23,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/pattern" element={<PatternLab />} />
+                <Route path="/regression" element={<RegressionLab />} />
                 <Route path="/conjecture" element={<ConjectureLab />} />
                 <Route path="/verify" element={<Verification />} />
                 <Route path="/explore" element={<MathExplorer />} />
