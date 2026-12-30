@@ -49,3 +49,12 @@ def explain_job(conjecture: dict, verification: dict | None, inp: dict | None) -
     src = _src(inp)
     analysis = analyze(src) if src is not None else None
     return explain(conjecture, verification, analysis, _src(inp))
+
+
+def regression_job(points: list, max_degree: int = 3, guidance: str = "") -> dict:
+    from app.ai.regression_interpreter import interpret
+    from app.mathematics.regression import analyze_points
+
+    res = analyze_points(points, max_degree)  # 오차·R²·AIC는 엔진이 계산
+    res["interpretation"] = interpret(res, guidance)  # AI는 해석만
+    return res
